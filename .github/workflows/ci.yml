@@ -15,10 +15,10 @@ jobs:
     name: Compile and smoke
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       # jsonschema: Atlas CLI needs it for SCHEMA 2.0 smokes (pin matches Atlas scripts/requirements-ci.txt).
@@ -55,7 +55,7 @@ jobs:
       # v0.15.0 is the primary CLI (scenario smokes); v0.13.1 and v0.13.0 keep
       # backward compatibility with the documented minimum covered.
       - name: Checkout Atlas CLI v0.15.0
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           repository: sergio-sisternes-epam/atlas
           ref: v0.15.0
@@ -64,7 +64,7 @@ jobs:
           sparse-checkout: |
             scripts
       - name: Checkout Atlas CLI v0.13.1
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           repository: sergio-sisternes-epam/atlas
           ref: v0.13.1
@@ -73,7 +73,7 @@ jobs:
           sparse-checkout: |
             scripts
       - name: Checkout Atlas CLI v0.13.0
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           repository: sergio-sisternes-epam/atlas
           ref: v0.13.0
