@@ -91,7 +91,7 @@ live on **this repository's `atlas` branch**
 Releases are tagged `v<version>`. Install a pinned release with APM:
 
 ```bash
-apm install sergio-sisternes-epam/atlas-people#v0.1.3
+apm install sergio-sisternes-epam/atlas-people#v0.1.5
 ```
 
 Optionally record a suggested `atlas_id` and `push_remote` in the install
@@ -141,7 +141,8 @@ instructions, a leftover `templates/person.md` is an unused template the
 operator may delete. Declining the mount is fine: the skill still works
 without Atlas-side checks. New person pages use `type: person`; v0.1.2
 `type: document` pages stay valid.
-Tested with Atlas 0.13.0 and 0.13.1 on SCHEMA 1.0 and 2.0 stores. Details,
+Requires Atlas 0.13.0 or later; tested with Atlas 0.13.0, 0.13.1, and 0.15.0
+on SCHEMA 1.0 and 2.0 stores. Details,
 including which keys Atlas enforces and which the skill enforces:
 `contributions/atlas-people/README.md`.
 
@@ -197,9 +198,9 @@ bash scripts/public-hygiene-scan.sh --all
 ```
 
 CI (`.github/workflows/`) runs **Compile and smoke** (consumer install,
-`apm compile --validate`, Atlas overlay smoke against Atlas v0.13.1 and
-v0.13.0 from both the source checkout and the consumer-installed package,
-scenario runner, `apm pack --dry-run`) and
+`apm compile --validate`, Atlas overlay smoke against Atlas v0.15.0, v0.13.1,
+and v0.13.0 from both the source checkout and the consumer-installed package,
+scenario runner against Atlas v0.15.0, `apm pack --dry-run`) and
 **Public hygiene scan**. Pushing a `v*` tag runs the release workflow, which
 packs and publishes a GitHub Release.
 

@@ -392,7 +392,7 @@ which change `schema.d/` and `templates/`, and a dry run promises no store
 mutation. Record `overlay: skipped` on the receipt.
 
 1. **Locate the package root.** After
-   `apm install sergio-sisternes-epam/atlas-people#v0.1.3`, the package
+   `apm install sergio-sisternes-epam/atlas-people#v0.1.5`, the package
    root is `apm_modules/sergio-sisternes-epam/atlas-people/` in the project
    where it was installed (`<pkg-root>`). Confirm the tag
    (`resolved_ref` / `version`) in `apm.lock.yaml`, and check that
@@ -402,7 +402,7 @@ mutation. Record `overlay: skipped` on the receipt.
    carries the skill only, not the overlay. If the file is missing (for
    example a bundle-only or deployed-skill-only install), **stop this
    step**: tell the operator to install from the tagged repository
-   (`apm install sergio-sisternes-epam/atlas-people#v0.1.3`), record
+   (`apm install sergio-sisternes-epam/atlas-people#v0.1.5`), record
    `overlay: unavailable`, and continue as for a declined mount. Do not
    fetch or guess another source.
 2. **Check the confirmed target.** Mount only on the Atlas the operator
@@ -430,7 +430,7 @@ mutation. Record `overlay: skipped` on the receipt.
 5. **Record the package ref** (tag or commit from `apm.lock.yaml`) on the
    exit receipt, for example
    `overlay: mounted | current | upgraded | declined | skipped | unavailable` and
-   `source: sergio-sisternes-epam/atlas-people#v0.1.3`.
+   `source: sergio-sisternes-epam/atlas-people#v0.1.5`.
 
 **Upgrade.** After `apm install sergio-sisternes-epam/atlas-people#vNEW` or
 `apm update`, the target keeps the old overlay until the mount is re-run
@@ -547,7 +547,7 @@ it over the mirror in the **same commit**. The `apm-mirror-lockstep` smoke in
 Install a tagged release (tag `v<version>`), for example:
 
 ```bash
-apm install sergio-sisternes-epam/atlas-people#v0.1.3
+apm install sergio-sisternes-epam/atlas-people#v0.1.5
 ```
 
 The install config is where the operator may record a suggested `atlas_id`

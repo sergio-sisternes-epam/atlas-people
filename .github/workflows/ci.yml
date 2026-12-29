@@ -52,6 +52,17 @@ jobs:
       # Atlas CLI checkouts live under the workspace (actions/checkout needs
       # that); .gitignore lists .ci-atlas*/ so rg-based scenario checks and the
       # hygiene scan skip them.
+      # v0.15.0 is the primary CLI (scenario smokes); v0.13.1 and v0.13.0 keep
+      # backward compatibility with the documented minimum covered.
+      - name: Checkout Atlas CLI v0.15.0
+        uses: actions/checkout@v5
+        with:
+          repository: sergio-sisternes-epam/atlas
+          ref: v0.15.0
+          path: .ci-atlas-v0.15.0
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
       - name: Checkout Atlas CLI v0.13.1
         uses: actions/checkout@v5
         with:
@@ -73,6 +84,7 @@ jobs:
       - name: Atlas overlay smoke (source checkout)
         env:
           ATLAS_CLIS: >-
+            ${{ github.workspace }}/.ci-atlas-v0.15.0/scripts/atlas.py
             ${{ github.workspace }}/.ci-atlas-v0.13.1/scripts/atlas.py
             ${{ github.workspace }}/.ci-atlas-v0.13.0/scripts/atlas.py
         run: bash scripts/overlay-smoke.sh
@@ -80,6 +92,7 @@ jobs:
         env:
           OVERLAY_PKG_ROOT: ${{ steps.consumer.outputs.pkg_root }}
           ATLAS_CLIS: >-
+            ${{ github.workspace }}/.ci-atlas-v0.15.0/scripts/atlas.py
             ${{ github.workspace }}/.ci-atlas-v0.13.1/scripts/atlas.py
             ${{ github.workspace }}/.ci-atlas-v0.13.0/scripts/atlas.py
         run: |
@@ -87,7 +100,7 @@ jobs:
           bash scripts/overlay-smoke.sh
       - name: Run scenario smokes
         env:
-          ATLAS_CLI: ${{ github.workspace }}/.ci-atlas-v0.13.1/scripts/atlas.py
+          ATLAS_CLI: ${{ github.workspace }}/.ci-atlas-v0.15.0/scripts/atlas.py
           # Optional repository variable; the smoke records a deferral when unset.
           PEOPLE_FORBIDDEN_SLUGS: ${{ vars.PEOPLE_FORBIDDEN_SLUGS }}
         run: bash scripts/run-scenarios.sh

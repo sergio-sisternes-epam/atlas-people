@@ -42,8 +42,8 @@ pages use `type: person`.
 
 ## Requirements
 
-- Atlas CLI 0.13.0 or later. Tested with Atlas 0.13.0 and 0.13.1 on SCHEMA
-  1.0 and SCHEMA 2.0 stores (`scripts/overlay-smoke.sh`).
+- Atlas CLI 0.13.0 or later. Tested with Atlas 0.13.0, 0.13.1, and 0.15.0
+  on SCHEMA 1.0 and SCHEMA 2.0 stores (`scripts/overlay-smoke.sh`).
 - Unmounted, the skill still works: an unknown `type` is legal OKF, so only
   Atlas-side frontmatter checks are missing.
 
@@ -56,7 +56,7 @@ and confirmed as the target for person pages, on a real write run
 mount it, because mounting changes `schema.d/` and `templates/`:
 
 ```bash
-apm install sergio-sisternes-epam/atlas-people#v0.1.3
+apm install sergio-sisternes-epam/atlas-people#v0.1.5
 # Package root: apm_modules/sergio-sisternes-epam/atlas-people/
 # (confirm the tag in apm.lock.yaml)
 python3 <atlas-skill>/scripts/atlas.py schema install \
@@ -97,7 +97,7 @@ install writes the new template and lists it on the receipt again, so
 `templates/person.md` is still present after the uninstall (left by an
 earlier plain re-install), the overlay no longer owns it; with the
 operator's agreement delete it before the install so the new template is
-written and recorded. Verified with Atlas 0.13.0 and 0.13.1
+written and recorded. Verified with Atlas 0.13.0, 0.13.1, and 0.15.0
 (`scripts/overlay-smoke.sh`).
 
 ## Remove

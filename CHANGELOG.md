@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.1.5 — 2026-12-29
+
+Atlas v0.15.0 compatibility. No skill or overlay behaviour changes.
+
+- Tested with Atlas 0.13.0, 0.13.1, and 0.15.0 on SCHEMA 1.0 and 2.0
+  stores: `scripts/overlay-smoke.sh` (install, compile, missing-key,
+  upgrade by uninstall and install, uninstall, and the pinned plain
+  re-install receipt behaviour) and `scripts/run-scenarios.sh` pass
+  unchanged on Atlas 0.15.0. The minimum stays Atlas 0.13.0.
+- CI checks out the Atlas CLI at v0.15.0 as the primary CLI (scenario
+  smokes) and keeps v0.13.1 and v0.13.0 for backward compatibility; the
+  overlay smoke runs against all three from both the source checkout and
+  the consumer-installed package.
+- Install pins updated to `sergio-sisternes-epam/atlas-people#v0.1.5`.
+
 ## 0.1.3 — 2026-10-09
 
 Target-neutral storage for person pages, and an Atlas overlay that declares
